@@ -1,0 +1,125 @@
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('./patterns/harlequin.svg');
+  background-size: 64px 64px;
+  opacity: 0.04;
+}
+
+.clip-corners {
+  clip-path: polygon(
+    var(--clip-corner) 0,
+    100% 0,
+    100% calc(100% - var(--clip-corner)),
+    calc(100% - var(--clip-corner)) 100%,
+    0 100%,
+    0 var(--clip-corner)
+  );
+}
+
+.clip-corners-sm {
+  --clip-corner: 8px;
+}
+
+.clip-corners-lg {
+  --clip-corner: 22px;
+}
+
+.ink-frame {
+  position: relative;
+  padding: var(--border-ink);
+  background: var(--ink);
+}
+
+.ink-frame > .ink-frame__body {
+  background: var(--charcoal);
+}
+
+.crimson-offset {
+  filter: drop-shadow(5px 5px 0 var(--crimson));
+}
+
+.crimson-offset-deep {
+  filter: drop-shadow(4px 4px 0 var(--crimson-deep));
+}
+
+@layer components {
+  .halftone {
+    position: relative;
+  }
+
+  .halftone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--ink) 1.1px, transparent 1.7px);
+    background-size: 7px 7px;
+    mask-image: linear-gradient(135deg, transparent 35%, #000 100%);
+    opacity: 0.55;
+  }
+
+  .halftone-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--ink) 1px, transparent 1.6px);
+    background-size: 6px 6px;
+    mask-image: linear-gradient(120deg, transparent 40%, #000 100%);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-snap);
+  }
+
+  .halftone-hover:hover::after,
+  .halftone-hover:focus-visible::after {
+    opacity: 0.5;
+  }
+
+  .ink-slash {
+    display: block;
+    height: 10px;
+    background: var(--crimson);
+    clip-path: polygon(0 60%, 6% 20%, 100% 0, 94% 78%, 0 100%);
+  }
+
+  .speed-lines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .speed-lines::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      100deg,
+      transparent 0 14px,
+      rgb(10 10 13 / 0.35) 14px 16px,
+      transparent 16px 30px
+    );
+    mask-image: radial-gradient(ellipse at center, transparent 22%, #000 78%);
+    opacity: 0;
+    transform: translateX(-6%);
+    transition:
+      opacity var(--duration-base) var(--ease-snap),
+      transform var(--duration-slow) var(--ease-snap);
+  }
+
+  .speed-lines:hover::before,
+  .speed-lines:focus-visible::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speed-lines::before {
+    transition: none;
+    transform: none;
+  }
+}

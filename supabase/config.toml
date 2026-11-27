@@ -1,0 +1,8 @@
+[functions.login-auth]
+verify_jwt = false
+
+[functions.change-password]
+verify_jwt = false
+
+[functions.admin-api]
+verify_jwt = false

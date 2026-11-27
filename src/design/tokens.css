@@ -1,0 +1,33 @@
+:root {
+  --ink: #0a0a0d;
+  --charcoal: #1c1c22;
+  --slate: #26262e;
+  --ash: #c9c9ce;
+  --crimson: #e3151a;
+  --crimson-text: #ff4a4d;
+  --crimson-deep: #9e0f13;
+  --bone: #f2efe8;
+  --gold: #ffc400;
+
+  --face-display: 'Big Shoulders Display', 'Anton', 'Arial Narrow', sans-serif;
+  --face-body: 'Chakra Petch', 'Segoe UI', sans-serif;
+  --face-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+
+  --clip-corner: 14px;
+  --border-ink: 2px;
+  --touch-target: 44px;
+
+  --bottom-nav-height: 0px;
+  --watermark-gap: 8px;
+}
+
+@media (max-width: 767px) {
+  :root:has([data-bottom-nav]) {
+    --bottom-nav-height: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -1,0 +1,31 @@
+.developer-watermark {
+  --watermark-bottom: max(var(--watermark-gap), env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: var(--watermark-bottom);
+  z-index: 70;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--face-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: rgb(201 201 206 / 0.7);
+  text-shadow: 0 1px 2px rgb(10 10 13 / 0.9);
+}
+
+@media (max-width: 767px) {
+  :root:has([data-bottom-nav]) .developer-watermark {
+    --watermark-bottom: calc(var(--bottom-nav-height) + var(--watermark-gap));
+  }
+}
+
+@media print {
+  .developer-watermark {
+    position: fixed;
+    color: var(--ash);
+  }
+}

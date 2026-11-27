@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-*
+coverage
+test-results
+playwright-report
+scratch
+.agents/skills
+package-lock.json
+ARATA_MASTER_PROMPT.md
+assets
+*.svg
+*.png
+*.ico
